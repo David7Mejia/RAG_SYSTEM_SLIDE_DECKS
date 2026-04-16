@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+.env
+data/pages/
+data/extractions/
+data/chunks/
+*.pyc
+.DS_Store
