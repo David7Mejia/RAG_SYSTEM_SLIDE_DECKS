@@ -12,7 +12,7 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 # --- MODEL CONFIG ---
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSION = 1536
-VISON_MODEL = 'gpt-4o'
+VISION_MODEL = 'gpt-4o'
 GENERATION_MODEL = 'gpt-4o'
 
 # --- INGESTION CONFIG ---

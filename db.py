@@ -28,15 +28,14 @@ def insert_chunks_batch(client: Client, chunks: list[dict]) -> None:
         batch = chunks[index:index + batch_size]
         client.table("chunks").upsert(batch).execute()
 
-def search_chunks(client: Client, query_embedding: list[float], top_k: int = 10, company: str = None) -> list[dict]:
-    """Search for similar chunks using cosine similarity. Args query_embedding: list of floats, top_k: number of results to return, company: optional filter by company name"""
-
+def search_chunks(client: Client, query_embedding: list[float],
+                  top_k: int = 10, company: str = None) -> list[dict]:
+    """Search for similar chunks using the match_chunks RPC function."""
     params = {
         "query_embedding": query_embedding,
-        "top_k": top_k,
-        "match_threshold": 0.3
+        "match_count": top_k,          # ← SQL function expects 'match_count', not 'top_k'
+        "match_threshold": 0.3,
     }
-
     if company:
         params["filter_company"] = company
 
@@ -46,4 +45,4 @@ def search_chunks(client: Client, query_embedding: list[float], top_k: int = 10,
 def get_all_documents(client: Client) -> list[dict]:
     """Retrieve all documents from the database"""
     result = client.table("documents").select("*").execute()
-    return result.data 
+    return result.data
