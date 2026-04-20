@@ -21,8 +21,8 @@ SPARSE_TEXT_THRESHOLD = 200  # Characters — below this, use vision model
 VISION_ALL_PAGES = False     # Set True to vision-extract every page ($6-8)
 
 # --- RETRIEVAL CONFIG ---
-TOP_K = 10                   # Number of chunks to retrieve
-SIMILARITY_THRESHOLD = 0.3   # Minimum cosine similarity
+TOP_K = 15                   # Number of chunks to retrieve
+SIMILARITY_THRESHOLD = 0.15   # Minimum cosine similarity
 
 # --- PATHS ---
 PDF_DIR = "data/pdfs"
